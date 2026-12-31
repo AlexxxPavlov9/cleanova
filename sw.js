@@ -1,5 +1,5 @@
 const prefix = 'myagko-' + self.registration.scope + '-';
-const version = prefix + 'b3d8b820fb6d6a14';
+const version = prefix + '9b35f0180d6e6ee9';
 const files = ["index.html", "app.js", "style.css", "app.webmanifest", "assets/arm.webp", "assets/chair.webp", "assets/cleaning.webp", "assets/compact.webp", "assets/corner.webp", "assets/icon-180.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-safe.png", "assets/probe.webp", "assets/sofa.webp"];
 
 self.addEventListener('install', event => {

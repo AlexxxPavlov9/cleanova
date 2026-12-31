@@ -5,8 +5,10 @@ const menu = $('.menu');
 const calculator = $('#calculator');
 const photo = $('#photo');
 const minimum = Number(calculator.dataset.min);
-const groups = [...calculator.querySelectorAll('details')];
+const groups = [...calculator.querySelectorAll('[data-group]')];
 const items = [...calculator.querySelectorAll('.item')];
+const widths = [...calculator.querySelectorAll('.width')];
+const edges = calculator.querySelector('[data-id="edges"]');
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -42,10 +44,10 @@ document.querySelectorAll('dialog').forEach(dialog => {
 
 const count = item => Number(item.querySelector('output').value);
 
-function setCount(item, value) {
+function setCount(item, value, limit = 99) {
   item.querySelector('output').value = value;
   item.querySelector('[data-delta="-1"]').disabled = value <= 0;
-  item.querySelector('[data-delta="1"]').disabled = value >= 99;
+  item.querySelector('[data-delta="1"]').disabled = value >= limit;
 }
 
 function quote() {
@@ -54,7 +56,7 @@ function quote() {
   for (const item of items) {
     const n = count(item);
     if (!n) continue;
-    const name = item.closest('details').querySelector('summary span').textContent;
+    const name = item.closest('[data-group]').querySelector('summary span').textContent;
     const cost = Number(item.dataset.price) * n;
     subtotal += cost;
     lines.push(name + ' — ' + item.dataset.label + ' × ' + n + ' (' + cost + ' BYN)');
@@ -63,15 +65,23 @@ function quote() {
 }
 
 function update() {
+  let mattresses = 0;
+  for (const row of widths) {
+    const selected = [...row.querySelectorAll('.item')].reduce((s, el) => s + count(el), 0);
+    mattresses += selected;
+    row.classList.toggle('selected', selected > 0);
+  }
+  const limit = Math.min(99, mattresses);
+  setCount(edges, Math.min(count(edges), limit), limit);
   const {subtotal, total} = quote();
   for (const group of groups) {
-    const quantity = [...group.querySelectorAll('.item')].reduce((s, el) => s + count(el), 0);
+    const quantity = [...group.querySelectorAll('.item')].reduce((s, el) => el === edges ? s : s + count(el), 0);
     group.querySelector('small').textContent = quantity ? quantity + ' шт.' : '';
   }
   $('#sum').textContent = 'Итого ≈ ' + total + ' BYN';
   $('#reset').disabled = !subtotal;
   $('#breakdown').textContent = total > subtotal
-    ? 'За мебель ' + subtotal + ' BYN. Применён минимум за выезд.'
+    ? 'За чистку ' + subtotal + ' BYN. Применён минимум за выезд.'
     : 'Окончательную цену согласуем до начала работ.';
 }
 
@@ -106,7 +116,7 @@ document.querySelectorAll('[data-photo]').forEach(button => {
     const {lines, total} = quote();
     const intro = 'Здравствуйте, Александр! Подскажите стоимость чистки и ближайшее свободное время.';
     const list = total ? [...lines, 'По расчёту на сайте ≈ ' + total + ' BYN.'] : [];
-    $('#message').value = [intro, ...list, 'Район: …', 'Размер мебели: …'].join('\n');
+    $('#message').value = [intro, ...list, 'Район: …', 'Размеры: …'].join('\n');
     $('#copied').textContent = '';
     openSheet(photo);
   });
