@@ -1,6 +1,6 @@
 // Keep the original scope prefix so activation also retires pre-Cleanova caches.
 const prefix = 'myagko-' + self.registration.scope + '-';
-const version = prefix + '48d642def6e1b7ce';
+const version = prefix + 'e86b2145fd3ce4ba';
 const files = ["index.html", "app.js", "style.css", "app.webmanifest", "assets/arm.webp", "assets/chair.webp", "assets/cleaning.webp", "assets/compact.webp", "assets/corner.webp", "assets/icon-16.png", "assets/icon-180.png", "assets/icon-192.png", "assets/icon-32.png", "assets/icon-512.png", "assets/icon-safe.png", "assets/probe.webp", "assets/signature-dark.svg", "assets/signature.svg", "assets/sofa.webp"];
 
 self.addEventListener('install', event => {

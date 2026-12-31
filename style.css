@@ -51,7 +51,7 @@ nav { margin-inline:auto; gap:clamp(18px,2.35vw,44px); font-size:16px; font-weig
 .hero { background:#f0f6fd; position:relative; overflow:hidden; border-radius:32px; isolation:isolate }
 .hero picture,.hero picture:after { position:absolute; inset:0 }
 .hero picture { left:31%; z-index:-1 }
-.hero picture:after { content:""; background:linear-gradient(90deg,#f0f6fd,rgba(240,246,253,.96) 9%,rgba(240,246,253,.76) 21%,rgba(240,246,253,.24) 37%,transparent 54%) }
+.hero picture:after { content:""; inset:-1px; background:linear-gradient(90deg,#f0f6fd,rgba(240,246,253,.96) 9%,rgba(240,246,253,.76) 21%,rgba(240,246,253,.24) 37%,transparent 54%) }
 .hero img { width:100%; height:100%; object-fit:cover; object-position:58% 57% }
 .hero .wrap { padding-block:clamp(60px,4.8vw,78px) }
 .eyebrow { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:650; letter-spacing:.065em; text-transform:uppercase; color:#105adb }
@@ -164,9 +164,10 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
 @media(max-width:1190px) {
   :root { --wrap:89vw }
   .btn { padding-inline:18px; min-height:54px; font-size:15px; gap:8px }
-  header { gap:18px }
-  nav { font-size:15px }
-  .city { padding-left:18px }
+  header { gap:14px }
+  header .brand { width:154px }
+  nav { font-size:15px; gap:18px }
+  .city { padding-left:14px }
   .hero picture { left:34% }
   .hero .actions { gap:10px }
   .rate { font-size:14px }
@@ -175,8 +176,7 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   .split { gap:5% }
 }
 @media(max-width:980px) {
-  header { height:74px; gap:14px }
-  header .brand { width:154px }
+  header { height:74px }
   header .call { margin-left:auto }
   .menu.round { display:flex }
   header:not(.expanded) nav,header:not(.expanded) .menu .icon:last-child,.expanded .menu .icon:first-child { display:none }
@@ -275,7 +275,7 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   .link { font-size:13px }
   .counter button { width:34px; height:38px }
   footer { gap:8px }
-  footer .link { font-size:13px }
+  footer .link .icon { display:none }
 }
 @media(max-height:540px) {
   .sheet { max-height:97vh; max-height:97dvh }
