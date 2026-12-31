@@ -28,14 +28,14 @@ img { display:block; max-width:100%; height:auto }
 .wrap,.wide { width:var(--wrap); margin-inline:auto }
 .wide { width:var(--wide) }
 .block { margin-top:var(--gap) }
-h1,h2,h3,.brand { font-weight:700; line-height:1.08; letter-spacing:-.032em }
+h1,h2,h3 { font-weight:700; line-height:1.08; letter-spacing:-.032em }
 h2 { font-size:clamp(36px,3.5vw,50px) }
 h3 { font-size:21px; letter-spacing:-.015em; line-height:1.25 }
 p { color:var(--muted) }
 header,footer,.brand,nav,.row,.actions,.city,.link,.btn,.round,summary,.item,.counter,.bar { display:flex; align-items:center }
 header { height:clamp(80px,6.4vw,96px); gap:26px; position:relative; z-index:2 }
-.brand { gap:9px; font-size:32px; font-weight:800; letter-spacing:-.032em }
-.brand svg { width:45px; height:40px }
+.brand { width:174px; min-height:44px; flex:none }
+.brand picture,.brand img { width:100% }
 .city { gap:5px; border-left:1px solid var(--edge); padding-left:24px; font-size:15px; color:var(--muted); font-weight:500 }
 .city .icon,.link { color:var(--blue) }
 nav { margin-inline:auto; gap:clamp(18px,2.35vw,44px); font-size:16px; font-weight:500 }
@@ -109,8 +109,7 @@ a.channel:hover span { text-decoration:underline }
 .contact .actions { flex-direction:column; align-items:stretch; flex:none }
 .contact .call { background:white; min-height:54px }
 footer { padding:48px 0 26px; gap:28px; color:var(--muted) }
-footer .brand { color:var(--ink); font-size:26px }
-footer .brand svg { width:36px }
+footer .brand { width:144px }
 footer .link { margin-left:auto }
 footer .round { transform:rotate(180deg); background:var(--pale); color:var(--blue) }
 .notice { font-size:14px; padding:8px 0 max(32px,env(safe-area-inset-bottom)) }
@@ -177,8 +176,7 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
 }
 @media(max-width:980px) {
   header { height:74px; gap:14px }
-  .brand { font-size:28px }
-  .brand svg { width:39px }
+  header .brand { width:154px }
   header .call { margin-left:auto }
   .menu.round { display:flex }
   header:not(.expanded) nav,header:not(.expanded) .menu .icon:last-child,.expanded .menu .icon:first-child { display:none }
@@ -207,8 +205,7 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
 @media(max-width:740px) {
   :root { --wrap:89vw; --wide:95vw; --gap:52px }
   header { height:68px; gap:8px }
-  .brand { font-size:26px; gap:6px }
-  .brand svg { width:36px }
+  header .brand { width:clamp(112px,36vw,150px) }
   .city { display:none }
   header .btn.call { min-height:40px; font-size:14px; padding-inline:15px }
   .call .icon { width:17px; height:17px }
@@ -249,7 +246,7 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   .contact .actions { flex-direction:column; width:min(100%,320px); gap:10px }
   footer { flex-wrap:wrap; gap:12px; padding:30px 0 18px }
   footer>span { display:none }
-  footer .brand { font-size:21px }
+  footer .brand { width:clamp(100px,30vw,132px) }
   footer .link { font-size:14px }
   footer .round { width:36px; height:36px }
   .notice { font-size:12px }
@@ -272,13 +269,13 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   .rate { flex-wrap:wrap; gap:0 4px; font-size:12px }
   .rate span { flex-basis:100%; height:0; margin:0 }
   header .btn.call { padding-inline:10px }
-  header .brand { font-size:23px }
-  header .brand svg { width:32px }
+  header .brand { width:108px }
   h2 { font-size:26px }
   .card { padding-inline:9px; font-size:13px }
   .link { font-size:13px }
   .counter button { width:34px; height:38px }
-  footer .brand svg { display:none }
+  footer { gap:8px }
+  footer .link { font-size:13px }
 }
 @media(max-height:540px) {
   .sheet { max-height:97vh; max-height:97dvh }
@@ -291,7 +288,6 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
 @media(prefers-color-scheme:dark) {
   :root { color-scheme:dark; --ink:#f3f6fc; --muted:#b4c3d9; --blue:#80b2ff; --pale:#202f47; --edge:#35465f }
   body,dialog,nav,.skip { background:#101929 }
-  .brand svg { fill:#649eff }
   .hero { background:#192740 }
   .hero picture:after { background:linear-gradient(90deg,#192740,rgba(25,39,64,.94) 12%,rgba(25,39,64,.65) 30%,transparent 57%) }
   .hero p,.rate { color:#d4e1f4 }

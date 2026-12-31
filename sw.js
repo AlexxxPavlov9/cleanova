@@ -1,9 +1,11 @@
+// Keep the original scope prefix so activation also retires pre-Cleanova caches.
 const prefix = 'myagko-' + self.registration.scope + '-';
-const version = prefix + '9b35f0180d6e6ee9';
-const files = ["index.html", "app.js", "style.css", "app.webmanifest", "assets/arm.webp", "assets/chair.webp", "assets/cleaning.webp", "assets/compact.webp", "assets/corner.webp", "assets/icon-180.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-safe.png", "assets/probe.webp", "assets/sofa.webp"];
+const version = prefix + '48d642def6e1b7ce';
+const files = ["index.html", "app.js", "style.css", "app.webmanifest", "assets/arm.webp", "assets/chair.webp", "assets/cleaning.webp", "assets/compact.webp", "assets/corner.webp", "assets/icon-16.png", "assets/icon-180.png", "assets/icon-192.png", "assets/icon-32.png", "assets/icon-512.png", "assets/icon-safe.png", "assets/probe.webp", "assets/signature-dark.svg", "assets/signature.svg", "assets/sofa.webp"];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(files)));
+  const requests = files.map(file => new Request(new URL(file, self.registration.scope), {cache: 'reload'}));
+  event.waitUntil(caches.open(version).then(cache => cache.addAll(requests)));
 });
 
 self.addEventListener('activate', event => {
