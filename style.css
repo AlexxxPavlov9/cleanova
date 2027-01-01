@@ -7,14 +7,20 @@
   --wrap:min(86vw,1240px);
   --wide:min(96vw,1560px);
   --gap:clamp(60px,6.4vw,104px);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --content-width:min(var(--wrap),100vw - 2 * var(--safe-side) - 24px);
   --surface:#fff;
   --action:#145fee;
   color:var(--ink);
   font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   -webkit-text-size-adjust:100%;
-  scroll-padding-top:24px;
+  scroll-padding:calc(var(--safe-top) + 24px) 0 calc(var(--safe-bottom) + 72px);
+  background:var(--surface);
 }
 * { box-sizing:border-box }
+body { padding-top:var(--safe-top) }
 body,p,h1,h2,h3,ol { margin:0 }
 a { color:inherit; text-decoration:none }
 a,button,summary { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
@@ -26,9 +32,9 @@ button:disabled { cursor:default; opacity:.45 }
 .symbols,.menu.round { display:none }
 img { display:block; max-width:100%; height:auto }
 .icon { width:1.24em; height:1.24em; flex:none; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.85 }
-.skip { position:fixed; top:8px; left:12px; padding:12px; background:white; z-index:10; transform:translateY(-150%) }
+.skip { position:fixed; top:calc(8px + var(--safe-top)); left:calc(12px + var(--safe-side)); padding:12px; background:white; z-index:10; transform:translateY(calc(-150% - var(--safe-top))) }
 .skip:focus { transform:none }
-.wrap,.wide { width:var(--wrap); margin-inline:auto }
+.wrap,.wide { width:var(--content-width); margin-inline:auto }
 .wide { width:var(--wide) }
 .block { margin-top:var(--gap) }
 h1,h2,h3 { font-weight:700; line-height:1.08; letter-spacing:-.032em }
@@ -36,7 +42,7 @@ h2 { font-size:clamp(36px,3.5vw,50px) }
 h3 { font-size:21px; letter-spacing:-.015em; line-height:1.25 }
 p { color:var(--muted) }
 header,footer,.brand,.quick-contact,nav,.row,.actions,.city,.link,.btn,.round,summary,.item,.counter,.bar { display:flex; align-items:center }
-header { height:clamp(80px,6.4vw,96px); gap:26px; position:relative; z-index:2 }
+header { container:header / inline-size; height:clamp(80px,6.4vw,96px); gap:26px; position:relative; z-index:2 }
 .brand { width:174px; min-height:44px; flex:none }
 .logo { display:block; width:4.4em; flex:none }
 .brand .logo,.logo img { width:100% }
@@ -114,10 +120,10 @@ a.channel:hover span { text-decoration:underline }
 .contact .hours { font-size:15px }
 .contact .actions { flex-direction:column; align-items:stretch; flex:none }
 .contact .call { background:white; min-height:54px }
-footer { padding:48px 0 max(32px,env(safe-area-inset-bottom)); gap:28px; color:var(--muted) }
-footer .link { margin-left:auto; margin-right:max(0px,calc(84px - (100vw - var(--wrap))/2)) }
+footer { padding:48px 0 calc(32px + var(--safe-bottom)); gap:28px; color:var(--muted) }
+footer .link { margin-left:auto; margin-right:max(0px,calc(84px + var(--safe-side) - (100vw - var(--content-width))/2)) }
 .to-top {
-  position:fixed; z-index:3; right:max(16px,env(safe-area-inset-right)); bottom:calc(16px + env(safe-area-inset-bottom));
+  position:fixed; z-index:3; right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(16px + var(--safe-bottom));
   box-shadow:0 2px 12px #091e4326; border:1px solid var(--edge);
   visibility:hidden; opacity:0; transform:translateY(8px);
 }
@@ -126,9 +132,14 @@ footer .link { margin-left:auto; margin-right:max(0px,calc(84px - (100vw - var(-
 
 /* Dialogs */
 html:has(dialog[open]) { overflow:hidden }
-dialog { background:var(--surface); border:0; margin:auto; padding:0; color:inherit; border-radius:26px; width:min(540px,94vw); max-width:none; max-height:none }
+dialog {
+  --dialog-bottom:var(--safe-bottom);
+  --available-height:calc(100dvh - var(--safe-top) - var(--dialog-bottom) - 8px);
+  inset-block:var(--safe-top) var(--dialog-bottom);
+  background:var(--surface); border:0; margin:auto; padding:0; color:inherit; border-radius:26px; width:min(540px,94vw); max-width:none; max-height:none;
+}
 dialog::backdrop { background:#0d244768; backdrop-filter:blur(5px) }
-.sheet { display:flex; flex-direction:column; max-height:90vh; max-height:90dvh }
+.sheet { display:flex; flex-direction:column; max-height:90vh; max-height:min(90dvh,var(--available-height)) }
 .bar,.total { flex:none; padding:20px 28px }
 .bar { border-bottom:1px solid var(--edge) }
 .bar h2 { font-size:26px; margin-right:auto }
@@ -251,7 +262,7 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
   .menu.round { display:flex }
   header:not(.expanded) nav { visibility:hidden; opacity:0; transform:translateY(-8px); pointer-events:none }
   header:not(.expanded) .menu .icon:last-child,.expanded .menu .icon:first-child { display:none }
-  nav { position:absolute; top:100%; max-height:calc(100dvh - 84px); overflow:auto; inset-inline:0; flex-direction:column; align-items:stretch; background:white; padding:10px 24px; gap:0; border-radius:20px; box-shadow:0 10px 30px #182d4b22 }
+  nav { position:absolute; top:100%; max-height:calc(100dvh - 84px - var(--safe-top) - var(--safe-bottom)); overflow:auto; inset-inline:0; flex-direction:column; align-items:stretch; background:white; padding:10px 24px; gap:0; border-radius:20px; box-shadow:0 10px 30px #182d4b22 }
   nav a { padding:15px 0; font-size:17px }
   .hero picture { left:39% }
   .hero picture:after { background:linear-gradient(90deg,#f0f6fd,rgba(240,246,253,.88) 15%,transparent 70%) }
@@ -283,8 +294,14 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
   header .brand { width:clamp(108px,33vw,150px) }
   .quick-contact { gap:8px }
   .city { display:none }
-  header .btn.call { min-height:44px; font-size:14px; padding-inline:12px }
-  .call .icon { width:17px; height:17px }
+  header .btn.call { width:44px; min-height:44px; padding:0; font-size:14px }
+  /* Keep the name available to screen readers when the button is compact. */
+  header .call span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  @container header (width > 410px) {
+    header .btn.call { width:auto; padding-inline:12px }
+    header .call span { position:static; width:auto; height:auto; overflow:visible; clip-path:none }
+  }
+  header .call .icon { width:20px; height:20px }
   .chat.round { width:44px; height:44px }
   .hero { display:flex; flex-direction:column-reverse; border-radius:22px }
   .hero picture { position:relative; inset:auto; height:clamp(210px,62vw,340px); margin-top:-14px }
@@ -317,20 +334,19 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
   .contact address { flex-direction:column; width:fit-content; max-width:100%; margin-inline:auto }
   .contact { border-radius:20px; padding:32px 18px; gap:22px }
   .contact .actions { flex-direction:column; width:min(100%,320px); gap:10px }
-  footer { flex-wrap:wrap; gap:12px; padding:30px 0 max(24px,env(safe-area-inset-bottom)) }
+  footer { flex-wrap:wrap; gap:12px; padding:30px 0 calc(24px + var(--safe-bottom)) }
   footer>span { display:none }
   footer .link { margin:0; gap:6px }
-  dialog { margin:auto 0 0; width:100%; border-radius:24px 24px 0 0 }
-  .sheet { max-height:94vh; max-height:94dvh; padding-bottom:env(safe-area-inset-bottom) }
+  dialog { --dialog-bottom:0px; margin:auto 0 0; width:100%; border-radius:24px 24px 0 0 }
+  .sheet {
+    max-height:94vh; max-height:min(94dvh,var(--available-height));
+    padding-inline:var(--safe-side); padding-bottom:var(--safe-bottom);
+  }
   .bar,.total { padding:12px 18px }
   .bar h2 { font-size:22px }
   #calculator .sheet { height:min(730px,94vh); height:min(730px,94dvh) }
   .scroll { padding:18px }
   .total strong { font-size:18px }
-}
-@media(min-width:366px) and (max-width:439px) {
-  header .btn.call { padding-inline:8px }
-  header .call .icon { display:none }
 }
 @media(max-width:410px) {
   .hero .actions { flex-direction:column; width:92% }
@@ -341,9 +357,6 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
   .card b { font-size:13px }
 }
 @media(max-width:365px) {
-  header .btn.call { width:44px; padding:0 }
-  header .call span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-  header .call .icon { width:20px; height:20px }
   header .brand { width:108px }
   h2 { font-size:26px }
   .card { padding-inline:9px; font-size:13px }
@@ -356,11 +369,20 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
   .bar h2 { font-size:20px }
   .total strong { font-size:17px }
 }
+@media(min-width:520px) and (max-width:740px) and (max-height:540px) {
+  header { height:58px }
+  .hero .wrap { padding-block:16px }
+  h1 { margin:10px 0 14px; font-size:clamp(32px,6vw,40px) }
+  .hero p { font-size:15px }
+  .hero .actions,.rate { margin-top:12px }
+  .hero .btn { min-height:44px }
+  .rate { font-size:13px }
+}
 @media(max-height:540px) {
-  .sheet,#calculator .sheet { max-height:97vh; max-height:97dvh }
+  .sheet,#calculator .sheet { max-height:97vh; max-height:min(97dvh,var(--available-height)) }
   .bar,.total { padding-block:5px }
   .total small { min-height:0; margin:0; font-size:12px }
-  .total .btn { min-height:40px }
+  .total .btn { min-height:44px }
   .total .row { margin-bottom:4px }
 }
 @media(display-mode:standalone) { [data-install] { display:none } }
