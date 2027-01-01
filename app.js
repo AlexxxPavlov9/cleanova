@@ -120,8 +120,8 @@ function update(quantities = new Map()) {
   $('#sum').textContent = 'Итого ≈ ' + total + ' BYN';
   $('#reset').disabled = !subtotal;
   $('#breakdown').textContent = total > subtotal
-    ? `За чистку ${subtotal} BYN. Действует минимум за выезд.`
-    : subtotal ? 'Точную цену согласуем до начала работ.' : `Минимум за выезд по Витебску — ${minimum} BYN.`;
+    ? `За чистку ${subtotal} BYN. Учтён минимум за выезд.`
+    : subtotal ? 'Точную цену согласуем по фото.' : `Минимум за выезд — ${minimum} BYN.`;
 }
 
 calculator.addEventListener('click', event => {
@@ -154,7 +154,10 @@ document.querySelectorAll('[data-photo]').forEach(button => {
     $('#copied').textContent = '';
     $('#revise').hidden = !calculator.open && !quote.total;
     openSheet(photo);
-    $('#message').scrollTop = 0;
+    const message = $('#message');
+    message.style.height = 'auto';
+    message.style.height = (message.scrollHeight + 2) + 'px';
+    message.scrollTop = 0;
   });
 });
 $('#revise').addEventListener('click', () => {

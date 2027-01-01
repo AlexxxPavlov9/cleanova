@@ -63,7 +63,7 @@ nav { margin-inline:auto; gap:clamp(18px,2.35vw,44px); font-size:16px; font-weig
 h1 { font-size:clamp(48px,5.08vw,75px); margin:22px 0 28px; line-height:1.04; letter-spacing:-.032em }
 em { color:var(--blue); font-style:normal; position:relative; white-space:nowrap }
 em svg { position:absolute; width:102%; height:.23em; left:-1%; top:96%; fill:#458cff }
-.hero p { font-size:clamp(18px,1.5vw,22px); line-height:1.48; letter-spacing:-.015em; color:#354961 }
+.hero p { text-wrap:balance; font-size:clamp(18px,1.5vw,22px); line-height:1.48; letter-spacing:-.015em; color:#354961 }
 .hero .actions { margin-top:32px }
 .rate { display:flex; align-items:center; gap:6px; margin-top:23px; font-size:15px; color:#40526a; letter-spacing:-.012em }
 .rate b { color:var(--ink); font-weight:650 }
@@ -127,6 +127,7 @@ dialog::backdrop { background:#0d244768; backdrop-filter:blur(5px) }
 .bar .round { background:#f2f6fa }
 .scroll { overflow:auto; padding:22px 28px; overscroll-behavior:contain }
 .scroll>p,.scroll>h3 { margin-bottom:16px }
+#photo .note { padding-block:10px; font-size:15px }
 .scroll p:last-child { margin-bottom:0 }
 .scroll .btn,.total .btn { width:100%; min-height:50px }
 #photo a.btn { margin-bottom:16px }
@@ -169,7 +170,7 @@ dialog::backdrop { background:#0d244768; backdrop-filter:blur(5px) }
 .total small { margin-top:2px; min-height:2.96em }
 small { display:block; color:var(--muted); font-size:14px; font-weight:400 }
 .total small { margin:0 0 12px }
-textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding:12px; background:#f6f9fd; resize:vertical; margin:6px 0 10px }
+textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(--edge); border-radius:14px; padding:12px; background:#f6f9fd; resize:vertical; margin:6px 0 10px }
 #copied { min-height:30px; padding-top:4px; text-align:center }
 .note,#local { padding:14px; background:var(--pale); border-radius:14px }
 @media(hover:hover) {
