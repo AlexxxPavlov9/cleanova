@@ -54,14 +54,12 @@
 
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="wrap">
-  <a href="#top" class="brand" aria-label="Cleanova — наверх">
-    <picture>
+  <a href="#top" class="brand" aria-label="Cleanova — наверх"><picture class="logo">
       <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
       <img src="assets/signature.svg" width="446" height="80" alt="Cleanova">
-    </picture>
-  </a>
+    </picture></a>
   <span class="city"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Витебск</span>
-  <button class="btn call" data-call><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить</button>
+  <div class="quick-contact"><button class="btn call" data-call><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>Позвонить</span></button><button class="round chat" aria-label="Написать в Telegram" title="Написать в Telegram" data-photo><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg></button></div>
   <button class="round menu" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
   <nav id="navigation" aria-label="По разделам">
     <a href="#prices">Услуги и цены</a><a href="#steps">Как я работаю</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
@@ -157,15 +155,17 @@
       </address>
 
     </div>
-    <div class="actions"><button class="btn primary" data-photo><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Узнать цену по фото</button><button class="btn call" data-call><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить</button></div>
+    <div class="actions"><button class="btn primary" data-photo><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Узнать цену по фото</button><button class="btn call" data-call><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>Позвонить</span></button></div>
   </section>
 </main>
-<footer class="wrap"><a href="#top" class="brand" aria-label="Cleanova — наверх">
-    <picture>
+<footer class="wrap">
+  <span>Александр · Витебск</span>
+  <button class="link" data-install><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Установить <picture class="logo">
       <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
       <img src="assets/signature.svg" width="446" height="80" alt="Cleanova">
-    </picture>
-  </a><span>Александр · Витебск</span><button class="link" data-install><svg class="icon" aria-hidden="true"><use href="#download"/></svg>На главный экран</button><a href="#top" class="round" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></footer>
+    </picture></button>
+</footer>
+<a href="#top" class="round to-top" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
 <dialog id="calculator" aria-labelledby="estimate-title" data-min="70">
   <div class="sheet">
     <div class="bar">
@@ -545,7 +545,7 @@
   <div class="sheet">
     <div class="bar"><h2 id="photo-title">Оценка по фото</h2><button class="round" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
     <div class="scroll">
-      <p class="note">Запись пока закрыта. Можно скопировать текст для себя.</p>
+      <p class="note">Telegram пока не подключён. Текст сообщения можно скопировать.</p>
       <p>Прикрепите в чате общий снимок мебели, крупный план пятен и фото ярлыка, если он есть. Адрес уточним позже.</p>
       <label for="message">Сообщение мастеру</label>
       <textarea id="message" rows="6" readonly></textarea>
@@ -561,10 +561,16 @@
   </div>
 </dialog>
 <dialog id="install" aria-labelledby="install-title">
-  <div class="sheet"><div class="bar"><h2 id="install-title">На главный экран</h2><button class="round" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="sheet"><div class="bar"><h2 id="install-title">Установить <picture class="logo">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
+      <img src="assets/signature.svg" width="446" height="80" alt="Cleanova">
+    </picture></h2><button class="round" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
     <div class="scroll">
       <p id="local">Для установки на телефон откройте опубликованный сайт по HTTPS. Локальный файл подходит для просмотра.</p>
-      <button class="btn primary" id="prompt" hidden>Установить «Cleanova»</button>
+      <button class="btn primary" id="prompt" hidden>Установить <picture class="logo">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
+      <img src="assets/signature.svg" width="446" height="80" alt="Cleanova">
+    </picture></button>
       <h3>iPhone и iPad</h3><p>В Safari откройте «Поделиться», выберите «На экран Домой» и нажмите «Добавить». Если доступно, включите «Открывать как веб-приложение».</p>
       <h3>Android</h3><p>В меню Chrome выберите «Добавить на главный экран», затем установку приложения или создание ярлыка.</p>
       <h3>Компьютер</h3><p>В Chrome или Edge найдите значок установки в адресной строке. В Safari на Mac выберите «Файл» → «Добавить в Dock».</p>

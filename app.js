@@ -38,6 +38,16 @@ $('header').addEventListener('focusout', event => {
   if (event.relatedTarget && !$('header').contains(event.relatedTarget)) setMenu(false);
 });
 
+const toTop = $('.to-top');
+if ('IntersectionObserver' in window) {
+  const headerObserver = new IntersectionObserver(([entry]) => {
+    toTop.classList.toggle('visible', !entry.isIntersecting);
+  });
+  headerObserver.observe($('header'));
+} else {
+  toTop.classList.add('visible');
+}
+
 function openSheet(dialog) {
   dialog.showModal();
   dialog.querySelector('.scroll').scrollTop = 0;
