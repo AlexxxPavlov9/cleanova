@@ -14,7 +14,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png?v=cleanova" sizes="180x180">
   <link rel="manifest" href="app.webmanifest">
+  <script>
+    // Do this before the browser can restore the previous scroll or follow an old contact link.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash === '#contact') history.replaceState(history.state, '', location.href.split('#')[0]);
+  </script>
   <link rel="stylesheet" href="style.css">
+  <script src="estimate.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body id="top">
@@ -43,11 +49,11 @@
     </picture>
   </a>
   <span class="city"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Витебск</span>
+  <button class="btn call" data-call><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить</button>
+  <button class="round menu" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
   <nav id="navigation" aria-label="По разделам">
     <a href="#prices">Услуги и цены</a><a href="#steps">Как я работаю</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
   </nav>
-  <button class="btn call" data-call><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить</button>
-  <button class="round menu" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
 </header>
 <main id="main">
   <section class="hero wide">
@@ -58,12 +64,12 @@
     <div class="wrap">
       <div class="eyebrow">Частный мастер <span>·</span> Александр</div>
       <h1>Химчистка мягкой<br>мебели <em>на дому<svg viewBox="0 0 290 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13Q113 -3 286 7Q288 9 283 10Q140 5 5 16Z"/></svg></em></h1>
-      <p>Чищу диваны, матрасы, кресла и стулья в Витебске.<br> Согласую цену по фото до выезда.</p>
+      <p>Чищу диваны, кресла, стулья и матрасы в Витебске.<br> Согласую цену по фото до выезда.</p>
       <div class="actions">
         <button class="btn primary" data-photo><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Узнать цену по фото</button>
         <button class="btn outline" data-calc><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Рассчитать цену</button>
       </div>
-      <div class="rate">Диван на 3 места <b>85 BYN</b> <span></span> Минимальный заказ <b>70 BYN</b></div>
+      <div class="rate"><span>Диван на 3 места <b>85 BYN</b></span><span>Минимальный заказ <b>70 BYN</b></span></div>
     </div>
   </section>
   <section class="wrap block" id="prices">
@@ -96,7 +102,7 @@
     </button></div>
     <details class="included">
       <summary>Что входит в стоимость? <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
-      <p>Выезд по Витебску, осмотр и проба ткани, защита пола, сухая уборка, чистка обивки и обычных пятен, удаление лишней влаги и обдув во время визита.</p>
+      <p>В цену входят выезд по Витебску, защита пола и проба ткани. Уберу пыль, обработаю обычные пятна, почищу обивку, соберу лишнюю влагу и начну сушку.</p>
       <p>У дивана чищу сиденья, лицевую сторону спинок, подлокотники и переднюю планку. Если вместо спинки подушки, их лицевую сторону второй раз не считаю. Отдельную спальную часть и наружный задник согласуем по фото.</p>
       <p>Четыре стула с мягкой спинкой стоят 60 BYN по прайсу, с учётом минимума — 70 BYN за выезд. Диван на три места и обычное кресло вместе — 125 BYN.</p>
     </details>
@@ -128,7 +134,7 @@
   <section class="wrap block contact" id="contact">
     <div class="contact-info">
       <h2>Связаться с мастером</h2>
-      <p>Я Александр. Сам отвечаю на сообщения и приезжаю на чистку по Витебску. Для оценки пришлите в Telegram общий снимок и фото пятен, укажите район и размеры.</p>
+      <p>Я Александр, основатель Cleanova. Сам отвечаю на сообщения и приезжаю на чистку. Для оценки пришлите общий снимок мебели и фото пятен, укажите район и размеры.</p>
       <address aria-label="Контакты Александра">
         <div class="channel"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span><small>Телефон</small>+375 (XX) XXX-XX-XX</span></div>
         <div class="channel"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg><span><small>Telegram</small>Чат пока недоступен</span></div>
@@ -146,329 +152,375 @@
   </a><span>Александр · Витебск</span><button class="link" data-install><svg class="icon" aria-hidden="true"><use href="#download"/></svg>На главный экран</button><a href="#top" class="round" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></footer>
 <dialog id="calculator" aria-labelledby="estimate-title" data-min="70">
   <div class="sheet">
-    <div class="bar"><h2 id="estimate-title">Расчёт стоимости</h2><button class="round" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="bar">
+      <button class="round" id="back" aria-label="Все услуги" hidden><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+      <h2 id="estimate-title" tabindex="-1">Расчёт стоимости</h2><button class="round" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
     <div class="scroll">
-      <p>Выберите, что нужно почистить. Минимум за выезд по Витебску — 70 BYN.</p>
-
-    <details data-group="sofa">
-      <summary><span>Прямой диван</span><small></small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
-      <p>Измерьте ширину сиденья между подлокотниками. При выборе тарифа ориентируйтесь на ширину, даже если число мест отличается.</p>
+      <div id="choices">
+      <button class="choice" data-show="sofa">
+        <span>Прямой диван<small></small></span>
+        <b>от 75 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+      </button>
+      <button class="choice" data-show="corner">
+        <span>Угловой диван<small></small></span>
+        <b>от 105 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+      </button>
+      <button class="choice" data-show="arm">
+        <span>Кресло<small></small></span>
+        <b>от 25 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+      </button>
+      <button class="choice" data-show="chair">
+        <span>Стул<small></small></span>
+        <b>от 10 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+      </button>
+      <button class="choice" data-show="mattress">
+        <span>Матрас<small></small></span>
+        <b>от 30 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+      </button>
+      <button class="choice" data-show="extra">
+        <span>Дополнительно<small></small></span>
+        <b>от 8 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+      </button></div>
+      <div id="services" hidden>
+      <section data-group="sofa">
+        <h3>Прямой диван</h3>
+        <p>Измерьте сиденье между подлокотниками. Выбирайте по ширине, даже если мест больше или меньше.</p>
 
 
         <div class="item" data-id="two" data-price="75" data-label="До 2 мест · до 150 см">
           <div>До 2 мест · до 150 см<b>75 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — До 2 мест · до 150 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — До 2 мест · до 150 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Прямой диван — До 2 мест · до 150 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Прямой диван — До 2 мест · до 150 см" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Прямой диван — До 2 мест · до 150 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="three" data-price="85" data-label="3 места · свыше 150 до 210 см">
           <div>3 места · свыше 150 до 210 см<b>85 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — 3 места · свыше 150 до 210 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — 3 места · свыше 150 до 210 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Прямой диван — 3 места · свыше 150 до 210 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Прямой диван — 3 места · свыше 150 до 210 см" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Прямой диван — 3 места · свыше 150 до 210 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="four" data-price="100" data-label="4 места · свыше 210 до 270 см">
           <div>4 места · свыше 210 до 270 см<b>100 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — 4 места · свыше 210 до 270 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — 4 места · свыше 210 до 270 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Прямой диван — 4 места · свыше 210 до 270 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Прямой диван — 4 места · свыше 210 до 270 см" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Прямой диван — 4 места · свыше 210 до 270 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-    </details>
-    <details data-group="corner">
-      <summary><span>Угловой диван</span><small></small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
-      <p>Угол и длинную секцию считайте по одному разу. Для модульного дивана нестандартной формы лучше прислать фото.</p>
+      </section>
+      <section data-group="corner">
+        <h3>Угловой диван</h3>
+        <p>Угол и длинную секцию считайте по одному разу. Для модульного дивана нестандартной формы лучше прислать фото.</p>
 
 
         <div class="item" data-id="l4" data-price="105" data-label="До 4 мест">
           <div>До 4 мест<b>105 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — До 4 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — До 4 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Угловой диван — До 4 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Угловой диван — До 4 мест" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Угловой диван — До 4 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="l5" data-price="125" data-label="5 мест">
           <div>5 мест<b>125 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — 5 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — 5 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Угловой диван — 5 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Угловой диван — 5 мест" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Угловой диван — 5 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="l6" data-price="145" data-label="6 мест">
           <div>6 мест<b>145 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — 6 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — 6 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Угловой диван — 6 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Угловой диван — 6 мест" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Угловой диван — 6 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="u6" data-price="155" data-label="П-образный · до 6 мест">
           <div>П-образный · до 6 мест<b>155 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — П-образный · до 6 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — П-образный · до 6 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Угловой диван — П-образный · до 6 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Угловой диван — П-образный · до 6 мест" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Угловой диван — П-образный · до 6 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-    </details>
-    <details data-group="arm">
-      <summary><span>Кресло</span><small></small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
-      <p>Для кресла-кровати спальная часть уже включена.</p>
+      </section>
+      <section data-group="arm">
+        <h3>Кресло</h3>
+        <p>Для кресла-кровати спальная часть уже включена.</p>
 
 
         <div class="item" data-id="armchair" data-price="40" data-label="Обычное">
           <div>Обычное<b>40 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Обычное" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Обычное"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Кресло — Обычное" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Кресло — Обычное" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Кресло — Обычное"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="folding" data-price="60" data-label="Кресло-кровать">
           <div>Кресло-кровать<b>60 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Кресло-кровать" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Кресло-кровать"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Кресло — Кресло-кровать" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Кресло — Кресло-кровать" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Кресло — Кресло-кровать"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="office" data-price="25" data-label="Компьютерное">
           <div>Компьютерное<b>25 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Компьютерное" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Компьютерное"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Кресло — Компьютерное" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Кресло — Компьютерное" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Кресло — Компьютерное"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-    </details>
-    <details data-group="chair">
-      <summary><span>Стул</span><small></small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
-      <p>Если спинка мягкая, выберите одну позицию вместе с сиденьем.</p>
+      </section>
+      <section data-group="chair">
+        <h3>Стул</h3>
+        <p>Для стула с мягкой спинкой сиденье уже включено.</p>
 
 
         <div class="item" data-id="seat" data-price="10" data-label="Только сиденье">
           <div>Только сиденье<b>10 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Только сиденье" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Только сиденье"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Стул — Только сиденье" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Стул — Только сиденье" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Стул — Только сиденье"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="back" data-price="15" data-label="С мягкой спинкой">
           <div>С мягкой спинкой<b>15 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — С мягкой спинкой" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — С мягкой спинкой"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Стул — С мягкой спинкой" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Стул — С мягкой спинкой" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Стул — С мягкой спинкой"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="arms" data-price="20" data-label="С подлокотниками">
           <div>С подлокотниками<b>20 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — С подлокотниками" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — С подлокотниками"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Стул — С подлокотниками" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Стул — С подлокотниками" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Стул — С подлокотниками"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-    </details>
-    <details data-group="mattress">
-      <summary><span>Матрас</span><small></small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
-      <p>Выберите ширину матраса. Цены указаны за одну и две стороны при длине до 200 см. Для других размеров пришлите фото.</p>
+      </section>
+      <section data-group="mattress">
+        <h3>Матрас</h3>
+        <p>Для матрасов длиной до 200 см. Если матрас длиннее, пришлите фото и размеры.</p>
 
-      <details class="width">
-        <summary><span>до 70 см</span><b>30 / 50 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <fieldset class="sizes">
+          <legend>Ширина матраса</legend>
+          <div>
+          <label><input type="radio" name="width" value="70">
+            <span>до 70 см</span></label>
+          <label><input type="radio" name="width" value="90">
+            <span>71–90 см</span></label>
+          <label><input type="radio" name="width" value="140">
+            <span>91–140 см</span></label>
+          <label><input type="radio" name="width" value="160">
+            <span>141–160 см</span></label>
+          <label><input type="radio" name="width" value="180">
+            <span>161–180 см</span></label>
+          <label><input type="radio" name="width" value="200">
+            <span>181–200 см</span></label></div>
+        </fieldset>
+        <div class="width" data-width="70">
+          <h4>до 70 см</h4>
 
         <div class="item" data-id="m70-one" data-price="30" data-label="Ширина до 70 см · Одна сторона">
           <div>Одна сторона<b>30 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина до 70 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина до 70 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина до 70 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина до 70 см · Одна сторона" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина до 70 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
 
         <div class="item" data-id="m70-both" data-price="50" data-label="Ширина до 70 см · Две стороны">
           <div>Две стороны<b>50 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина до 70 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина до 70 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина до 70 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина до 70 см · Две стороны" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина до 70 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-      </details>
-      <details class="width">
-        <summary><span>71–90 см</span><b>35 / 65 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        </div>
+        <div class="width" data-width="90">
+          <h4>71–90 см</h4>
 
         <div class="item" data-id="m90-one" data-price="35" data-label="Ширина 71–90 см · Одна сторона">
           <div>Одна сторона<b>35 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 71–90 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 71–90 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 71–90 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 71–90 см · Одна сторона" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 71–90 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
 
         <div class="item" data-id="m90-both" data-price="65" data-label="Ширина 71–90 см · Две стороны">
           <div>Две стороны<b>65 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 71–90 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 71–90 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 71–90 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 71–90 см · Две стороны" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 71–90 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-      </details>
-      <details class="width">
-        <summary><span>91–140 см</span><b>45 / 85 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        </div>
+        <div class="width" data-width="140">
+          <h4>91–140 см</h4>
 
         <div class="item" data-id="m140-one" data-price="45" data-label="Ширина 91–140 см · Одна сторона">
           <div>Одна сторона<b>45 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 91–140 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 91–140 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 91–140 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 91–140 см · Одна сторона" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 91–140 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
 
         <div class="item" data-id="m140-both" data-price="85" data-label="Ширина 91–140 см · Две стороны">
           <div>Две стороны<b>85 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 91–140 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 91–140 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 91–140 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 91–140 см · Две стороны" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 91–140 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-      </details>
-      <details class="width">
-        <summary><span>141–160 см</span><b>55 / 100 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        </div>
+        <div class="width" data-width="160">
+          <h4>141–160 см</h4>
 
         <div class="item" data-id="m160-one" data-price="55" data-label="Ширина 141–160 см · Одна сторона">
           <div>Одна сторона<b>55 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 141–160 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 141–160 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 141–160 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 141–160 см · Одна сторона" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 141–160 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
 
         <div class="item" data-id="m160-both" data-price="100" data-label="Ширина 141–160 см · Две стороны">
           <div>Две стороны<b>100 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 141–160 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 141–160 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 141–160 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 141–160 см · Две стороны" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 141–160 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-      </details>
-      <details class="width">
-        <summary><span>161–180 см</span><b>60 / 110 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        </div>
+        <div class="width" data-width="180">
+          <h4>161–180 см</h4>
 
         <div class="item" data-id="m180-one" data-price="60" data-label="Ширина 161–180 см · Одна сторона">
           <div>Одна сторона<b>60 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 161–180 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 161–180 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 161–180 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 161–180 см · Одна сторона" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 161–180 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
 
         <div class="item" data-id="m180-both" data-price="110" data-label="Ширина 161–180 см · Две стороны">
           <div>Две стороны<b>110 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 161–180 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 161–180 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 161–180 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 161–180 см · Две стороны" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 161–180 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-      </details>
-      <details class="width">
-        <summary><span>181–200 см</span><b>70 / 125 BYN</b><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        </div>
+        <div class="width" data-width="200">
+          <h4>181–200 см</h4>
 
         <div class="item" data-id="m200-one" data-price="70" data-label="Ширина 181–200 см · Одна сторона">
           <div>Одна сторона<b>70 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 181–200 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 181–200 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 181–200 см · Одна сторона" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 181–200 см · Одна сторона" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 181–200 см · Одна сторона"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
 
         <div class="item" data-id="m200-both" data-price="125" data-label="Ширина 181–200 см · Две стороны">
           <div>Две стороны<b>125 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Ширина 181–200 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Ширина 181–200 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Ширина 181–200 см · Две стороны" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Ширина 181–200 см · Две стороны" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Ширина 181–200 см · Две стороны"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-      </details>
+        </div>
 
         <div class="item" data-id="edges" data-price="15" data-label="Борта по периметру">
           <div>Борта по периметру<b>15 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Борта по периметру" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Борта по периметру"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Матрас — Борта по периметру" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Матрас — Борта по периметру" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Матрас — Борта по периметру"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-    </details>
-    <details data-group="extra">
-      <summary><span>Дополнительно</span><small></small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
-      <p>Спальный блок добавляйте только для отдельной выдвижной поверхности дивана. Лицевая сторона штатных спинок уже включена.</p>
+      </section>
+      <section data-group="extra">
+        <h3>Дополнительно</h3>
+        <p>Спальный блок добавляйте только для отдельной выдвижной поверхности дивана. Лицевая сторона штатных спинок уже включена.</p>
 
 
         <div class="item" data-id="bed" data-price="20" data-label="Спальный блок · до 2 мест">
           <div>Спальный блок · до 2 мест<b>20 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Спальный блок · до 2 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Спальный блок · до 2 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Дополнительно — Спальный блок · до 2 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Дополнительно — Спальный блок · до 2 мест" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Дополнительно — Спальный блок · до 2 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="rear" data-price="15" data-label="Внешний задник · до 3 мест">
           <div>Внешний задник · до 3 мест<b>15 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Внешний задник · до 3 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Внешний задник · до 3 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Дополнительно — Внешний задник · до 3 мест" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Дополнительно — Внешний задник · до 3 мест" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Дополнительно — Внешний задник · до 3 мест"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="pillow" data-price="8" data-label="Декоративная подушка до 45 см">
           <div>Декоративная подушка до 45 см<b>8 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Декоративная подушка до 45 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Декоративная подушка до 45 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Дополнительно — Декоративная подушка до 45 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Дополнительно — Декоративная подушка до 45 см" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Дополнительно — Декоративная подушка до 45 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="pouf" data-price="15" data-label="Пуф">
           <div>Пуф<b>15 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Пуф" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Пуф"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Дополнительно — Пуф" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Дополнительно — Пуф" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Дополнительно — Пуф"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
         <div class="item" data-id="bench" data-price="30" data-label="Банкетка до 120 см">
           <div>Банкетка до 120 см<b>30 BYN</b></div>
           <div class="counter">
-            <button data-delta="-1" aria-label="Уменьшить — Банкетка до 120 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
-            <output>0</output>
-            <button data-delta="1" aria-label="Добавить — Банкетка до 120 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button data-delta="-1" aria-label="Уменьшить — Дополнительно — Банкетка до 120 см" disabled><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output aria-label="Количество — Дополнительно — Банкетка до 120 см" aria-live="off">0</output>
+            <button data-delta="1" aria-label="Добавить — Дополнительно — Банкетка до 120 см"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
         </div>
-    </details>
-      <p>Кожу и экокожу не чищу. Нестандартные размеры, стойкие запахи и сложные пятна оценю отдельно по фото.</p>
+      </section></div>
+      <button class="link" id="more" hidden><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Добавить ещё услугу</button>
+      <p class="limits">Чищу тканевую мебель. Кожу и экокожу не беру. Нестандартные размеры, сложные пятна и запахи оценю по фото.</p>
     </div>
     <div class="total">
-      <div class="row"><strong aria-live="polite" id="sum"></strong><button class="link" id="reset">Сбросить</button></div>
-      <small id="breakdown"></small>
+      <div class="row">
+        <div role="status" aria-atomic="true"><strong id="sum"></strong><small id="breakdown"></small></div>
+        <button class="link" id="reset">Сбросить</button>
+      </div>
       <button class="btn primary" data-photo><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Уточнить по фото</button>
     </div>
   </div>
@@ -477,19 +529,19 @@
   <div class="sheet">
     <div class="bar"><h2 id="photo-title">Оценка по фото</h2><button class="round" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
     <div class="scroll">
-      <p>Сфотографируйте весь предмет, пятна вблизи и ярлык с правилами ухода, если он есть.</p>
+      <p class="note">Запись пока закрыта. Можно скопировать текст для себя.</p>
+      <p>Прикрепите в чате общий снимок мебели, крупный план пятен и фото ярлыка, если он есть. Адрес уточним позже.</p>
       <label for="message">Сообщение мастеру</label>
       <textarea id="message" rows="5" readonly></textarea>
       <button id="copy" class="btn outline">Скопировать текст</button>
       <small id="copied" role="status"></small>
-      <p>Вставьте текст в чат, допишите район и размеры, прикрепите фото. На сайт ничего загружать не нужно.</p>
-      <p class="note">Telegram пока не подключён. Сообщение можно скопировать, но отправить его через сайт нельзя.</p>
+      <button class="link" id="revise" hidden><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Изменить расчёт</button>
     </div>
   </div>
 </dialog>
 <dialog id="call" aria-labelledby="call-title">
   <div class="sheet"><div class="bar"><h2 id="call-title">Звонок мастеру</h2><button class="round" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
-    <div class="scroll"><p>В черновике рабочий номер ещё не подключён. Пока можно рассчитать стоимость или подготовить сообщение для оценки по фото.</p><button class="btn primary" data-calc><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Рассчитать стоимость</button></div>
+    <div class="scroll"><p>Телефон пока не подключён. Вы можете рассчитать стоимость чистки.</p><button class="btn primary" data-calc><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Рассчитать стоимость</button></div>
   </div>
 </dialog>
 <dialog id="install" aria-labelledby="install-title">
