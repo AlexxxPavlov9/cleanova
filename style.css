@@ -68,18 +68,15 @@ em svg { position:absolute; width:102%; height:.23em; left:-1%; top:96%; fill:#4
 .link { gap:8px; font-weight:600; min-height:44px }
 .link .icon { stroke-width:2 }
 #prices { margin-top:clamp(44px,4.3vw,68px) }
-.cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin:30px 0 18px }
+.cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; margin:30px 0 18px }
 .card { display:grid; grid-template-columns:1fr auto; grid-template-rows:clamp(122px,11.5vw,175px) auto; background:#f2f6fa; border-radius:24px; padding:24px; text-align:left; align-items:center; font-size:clamp(16px,1.42vw,21px); font-weight:600; line-height:1.2; letter-spacing:-.022em; gap:20px 5px }
 .corner { background:#f8f5f0 }
 .arm { background:#f1f5f0 }
 .chair { background:#faf3f0 }
+.mattress { background:#f1f4fb }
 .card img { min-width:0; grid-column:1/-1; height:100%; width:100%; object-fit:contain; mix-blend-mode:multiply }
 .card b { display:block; font-size:17px; color:#40526a; margin-top:8px; font-weight:500; letter-spacing:-.01em }
 .card .round { font-size:16px }
-.mattress { display:flex; align-items:center; text-align:left; gap:16px; background:var(--pale); border-radius:22px; padding:16px 24px; width:100%; font-size:20px; font-weight:600 }
-.mattress>.icon { width:38px; height:38px; color:var(--blue); stroke-width:1.4 }
-.mattress b { margin-left:auto; font-weight:500; font-size:17px; white-space:nowrap }
-.mattress .round { font-size:16px; color:#145fee }
 details { border-bottom:1px solid var(--edge) }
 summary { list-style:none; cursor:pointer; justify-content:space-between; gap:12px; font-size:20px; line-height:1.35; font-weight:600; letter-spacing:-.022em; padding:22px 0 }
 summary::-webkit-details-marker { display:none }
@@ -108,11 +105,10 @@ a.channel:hover span { text-decoration:underline }
 .contact .hours { font-size:15px }
 .contact .actions { flex-direction:column; align-items:stretch; flex:none }
 .contact .call { background:white; min-height:54px }
-footer { padding:48px 0 26px; gap:28px; color:var(--muted) }
+footer { padding:48px 0 max(32px,env(safe-area-inset-bottom)); gap:28px; color:var(--muted) }
 footer .brand { width:144px }
 footer .link { margin-left:auto }
 footer .round { transform:rotate(180deg); background:var(--pale); color:var(--blue) }
-.notice { font-size:14px; padding:8px 0 max(32px,env(safe-area-inset-bottom)) }
 
 html:has(dialog[open]) { overflow:hidden }
 dialog { border:0; margin:auto; padding:0; color:inherit; border-radius:26px; width:min(540px,94vw); max-width:none; max-height:none }
@@ -148,7 +144,6 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
 #copied { min-height:30px; padding-top:4px; text-align:center }
 .note,#local { padding:14px; background:var(--pale); border-radius:14px }
 @media(hover:hover) {
-  .mattress:hover .round { background:var(--blue); color:white }
   nav a:hover,summary:hover { color:var(--blue) }
   .primary:hover { background:#074bc9 }
   .outline:hover,.call:hover,.card:hover .round,.round:hover,.counter button:enabled:hover { background:var(--blue); color:white }
@@ -161,6 +156,11 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   dialog[open] { animation:appear .18s ease-out }
   @keyframes appear { from { opacity:0; transform:translateY(12px) } }
 }
+@media(min-width:981px) {
+  .cards { gap:clamp(12px,1.2vw,18px) }
+  .card { grid-template-columns:1fr; position:relative; padding:clamp(14px,1.45vw,22px); gap:12px }
+  .card .round { position:absolute; bottom:12px; right:16px; width:30px; height:30px }
+}
 @media(max-width:1190px) {
   :root { --wrap:89vw }
   .btn { padding-inline:18px; min-height:54px; font-size:15px; gap:8px }
@@ -171,8 +171,9 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   .hero picture { left:34% }
   .hero .actions { gap:10px }
   .rate { font-size:14px }
-  .card { padding:18px }
-  .card .round { width:36px; height:36px }
+  .card { font-size:15px }
+  .card b { font-size:14px }
+  .card .round { width:26px; height:26px; bottom:10px; right:12px; font-size:13px }
   .split { gap:5% }
 }
 @media(max-width:980px) {
@@ -192,6 +193,10 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   .rate span { margin-inline:2px }
   .cards { grid-template-columns:1fr 1fr }
   .card { font-size:21px; padding:22px; grid-template-rows:160px auto }
+  .card b { font-size:17px }
+  .card .round { width:36px; height:36px; font-size:16px }
+  .card.mattress { grid-column:1/-1; grid-template-columns:44% 1fr auto; grid-template-rows:clamp(84px,21vw,146px); column-gap:6% }
+  .card.mattress img { grid-column:1 }
   .split { grid-template-columns:37% 1fr }
   .split img { height:100%; object-fit:cover }
   li { padding-left:48px; margin-top:20px }
@@ -229,14 +234,11 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   #prices { margin-top:32px }
   .link { font-size:15px; gap:4px }
   .cards { gap:12px; margin:16px 0 8px }
-  .mattress { gap:10px; font-size:17px; border-radius:17px; padding:14px 12px }
-  .mattress b { font-size:14px }
-  .mattress small { font-size:13px }
-  .mattress .round { width:26px; height:26px; font-size:12px }
-  .mattress>.icon { width:28px; height:28px }
   .card { grid-template-rows:clamp(84px,22vw,135px) auto; border-radius:17px; font-size:clamp(15px,3.85vw,19px); padding:15px 12px; position:relative; grid-template-columns:1fr; gap:12px }
   .card b { font-size:14px; margin-top:6px }
   .card .round { position:absolute; right:10px; bottom:12px; width:26px; height:26px; font-size:12px }
+  .card.mattress { grid-template-columns:46% 1fr auto; column-gap:4%; padding-block:8px }
+  .card.mattress .round { position:static }
   .split { grid-template-columns:1fr; gap:26px }
   .split img { height:58vw; border-radius:20px }
   summary,.included summary { font-size:17px; padding:18px 0 }
@@ -244,12 +246,11 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   .contact address { flex-direction:column; width:fit-content; max-width:100%; margin-inline:auto }
   .contact { border-radius:20px; padding:32px 18px; gap:22px }
   .contact .actions { flex-direction:column; width:min(100%,320px); gap:10px }
-  footer { flex-wrap:wrap; gap:12px; padding:30px 0 18px }
+  footer { flex-wrap:wrap; gap:12px; padding:30px 0 max(24px,env(safe-area-inset-bottom)) }
   footer>span { display:none }
   footer .brand { width:clamp(100px,30vw,132px) }
   footer .link { font-size:14px }
   footer .round { width:36px; height:36px }
-  .notice { font-size:12px }
   dialog { margin:auto 0 0; width:100%; border-radius:24px 24px 0 0 }
   .sheet { max-height:94vh; max-height:94dvh; padding-bottom:env(safe-area-inset-bottom) }
   .bar,.total { padding:12px 18px }
@@ -258,7 +259,6 @@ textarea { width:100%; border:1px solid var(--edge); border-radius:14px; padding
   .total strong { font-size:18px }
 }
 @media(max-width:410px) {
-  .mattress>.icon { display:none }
   .hero .actions { flex-direction:column; width:92% }
   .hero .btn { font-size:15px; min-height:46px; flex:auto; width:100% }
   .rate { font-size:11.5px; gap:3px }
