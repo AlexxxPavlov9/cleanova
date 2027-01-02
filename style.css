@@ -27,7 +27,7 @@ a,button,summary { -webkit-tap-highlight-color:transparent; touch-action:manipul
 button,textarea { font:inherit; color:inherit }
 button { border:0; background:none; padding:0; cursor:pointer }
 button:disabled { cursor:default; opacity:.45 }
-:focus-visible { outline:3px solid #d96a17; outline-offset:3px }
+:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
 [hidden] { display:none !important }
 .symbols,.menu.round { display:none }
 img { display:block; max-width:100%; height:auto }
@@ -41,7 +41,7 @@ h1,h2,h3 { font-weight:700; line-height:1.08; letter-spacing:-.032em }
 h2 { font-size:clamp(36px,3.5vw,50px) }
 h3 { font-size:21px; letter-spacing:-.015em; line-height:1.25 }
 p { color:var(--muted) }
-header,footer,.brand,.quick-contact,nav,.row,.actions,.city,.link,.btn,.round,summary,.item,.counter,.bar { display:flex; align-items:center }
+header,footer,.brand,.quick-contact,nav,.row,.actions,.city,.link,.btn,.round,summary,.counter,.bar { display:flex; align-items:center }
 header { container:header / inline-size; height:clamp(80px,6.4vw,96px); gap:26px; position:relative; z-index:2 }
 .brand { width:174px; min-height:44px; flex:none }
 .logo { display:block; width:4.4em; flex:none }
@@ -58,9 +58,8 @@ nav { margin-inline:auto; gap:clamp(18px,2.35vw,44px); font-size:16px; font-weig
 .primary { background:var(--action); color:white }
 .outline { color:var(--ink); border:1px solid #b4c1d1; background:#ffffffa6 }
 .round { height:44px; width:44px; background:white; flex:none }
-.chat,.to-top { background:var(--pale); color:var(--blue) }
+.to-top { background:var(--pale); color:var(--blue) }
 .chat.round { width:46px; height:46px }
-.chat .icon { width:22px; height:22px }
 .actions { gap:14px; flex-wrap:wrap }
 .hero { background:#f0f6fd; position:relative; overflow:hidden; border-radius:32px; isolation:isolate }
 .hero picture,.hero picture:after { position:absolute; inset:0 }
@@ -79,7 +78,7 @@ em svg { position:absolute; width:102%; height:.23em; left:-1%; top:96%; fill:#4
 .rate b { color:var(--ink); font-weight:650 }
 .rate span { white-space:nowrap }
 .rate span+span { border-left:1px solid #8b9db1; margin-left:8px; padding-left:14px }
-.row,.bar,.item { justify-content:space-between; gap:12px }
+.row,.bar { justify-content:space-between; gap:12px }
 .link { gap:8px; font-weight:600; min-height:44px }
 .link .icon { stroke-width:2 }
 #prices { margin-top:clamp(44px,4.3vw,68px) }
@@ -147,7 +146,7 @@ dialog::backdrop { background:#0d244768; backdrop-filter:blur(5px) }
 .bar .round { background:#f2f6fa }
 .scroll { overflow:auto; padding:22px 28px; overscroll-behavior:contain }
 .scroll>p,.scroll>h3 { margin-bottom:16px }
-#photo .note { padding-block:10px; font-size:15px }
+#photo .note { font-size:15px; margin:10px 0 }
 .scroll p:last-child { margin-bottom:0 }
 .scroll .btn,.total .btn { width:100%; min-height:50px }
 #photo a.btn { margin-bottom:16px }
@@ -156,58 +155,117 @@ dialog::backdrop { background:#0d244768; backdrop-filter:blur(5px) }
 #prompt .logo { filter:brightness(0) invert(1) }
 #install h3 { margin-bottom:8px }
 #install p:not(:last-child) { margin-bottom:22px }
-#revise { margin:auto }
 
-/* Calculator. Keep the header, counters and total steady as quantities change. */
-#calculator .sheet { height:min(740px,90vh); height:min(740px,90dvh) }
-#calculator .scroll { flex:1; padding-top:12px }
+/* Navigation */
+.nav-group { position:relative }
+nav button { display:flex; gap:5px; align-items:center; min-height:44px; text-align:left }
+nav button .icon { width:16px; height:16px }
+nav [aria-expanded="true"] .icon { transform:rotate(180deg) }
+.dropdown { position:absolute; top:100%; left:-16px; border-radius:18px; padding:8px; width:max-content; min-width:184px; background:var(--surface); box-shadow:0 8px 34px #061b4030; border:1px solid var(--edge) }
+.dropdown a,.dropdown button { display:flex; align-items:center; padding:10px 14px; width:100%; min-height:44px; border-radius:10px }
+.dropdown :is(a,button):hover { background:var(--pale) }
+@media(max-width:980px) {
+  nav button { width:100%; justify-content:space-between; font-size:17px; min-height:54px }
+  .dropdown { position:static; background:var(--pale); box-shadow:none; width:100%; padding:4px; border:none }
+  .dropdown :is(a,button) { font-size:16px }
+}
+.pricing { font-size:15px; margin-top:18px }
+.chat.round,.channel .icon:has(use[href="#telegram"]) { background:linear-gradient(#16a1ff,#007afa); padding:0 }
+.chat.round .icon { width:100%; height:100% }
+.chat:hover { filter:brightness(1.08) }
+#basket { flex:none }
+#basket span { color:white; background:var(--action); padding:2px 8px; font-size:14px; border-radius:18px }
+
+/* Picker and basket */
+#calculator .scroll { padding-block:8px 16px }
 #back .icon { transform:rotate(90deg) }
-.choice { width:100%; display:flex; align-items:center; gap:10px; text-align:left; min-height:62px; padding:13px 0; border-bottom:1px solid var(--edge); font-size:17px; font-weight:600 }
-.choice b { margin-left:auto; color:var(--muted); font-size:15px; font-weight:500; white-space:nowrap }
-.choice .icon { transform:rotate(-90deg); color:var(--blue) }
-.choice small:not(:empty) { margin-top:4px; color:var(--blue) }
-#services h3,.width h4,.full .sizes { display:none }
-.full #services h3,.full .width h4 { display:block; margin:14px 0 6px }
-.full [data-group]+[data-group] { margin-top:26px }
-#services p,.limits { font-size:15px; margin:6px 0 16px }
-#more { margin:8px 0 }
-#calculator .limits { margin:16px 0 4px; font-size:14px }
-.sizes { min-width:0; padding:0; margin:0 0 18px; border:0 }
-.sizes legend { padding:0; margin-bottom:8px; font-weight:600 }
-.sizes div { display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)) }
-.sizes label { position:relative; cursor:pointer }
-.sizes input { position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer }
-.sizes span { display:grid; place-items:center; font-weight:500; font-size:15px; min-height:44px; border-radius:12px; border:1px solid var(--edge) }
-.sizes input:checked+span { background:var(--action); color:white; border-color:var(--action) }
-.sizes input:focus-visible+span { outline:3px solid #d96a17; outline-offset:2px }
-.sizes .selected span:after { content:""; position:absolute; bottom:5px; width:4px; height:4px; border-radius:50%; background:currentColor }
-.sizes .selected span { border-color:var(--blue) }
-.item { font-size:16px; padding:12px 0; border-top:1px solid var(--edge) }
-.item b { display:block; font-size:15px }
-.item.selected b,.item.selected output { color:var(--blue) }
+.choice { width:100%; display:flex; align-items:center; gap:12px; text-align:left; min-height:72px; padding:10px 0; font-size:17px; font-weight:600 }
+.choice+.choice,.line+.line { border-top:1px solid var(--edge) }
+.thumb { object-fit:contain; border-radius:12px; height:54px; background:#fff; padding:4px }
+.choice b,.option b,.line b,#fee { margin-left:auto; font-size:15px; font-weight:600; white-space:nowrap }
+.choice b { color:var(--muted); font-weight:500 }
+.choice .icon { transform:rotate(-90deg); color:var(--blue); width:18px; height:18px }
+#services .thumb { width:152px; height:94px; margin:6px auto 16px; border-radius:18px; padding:7px }
+.option { display:flex; align-items:center; gap:10px; min-height:54px; padding:10px 14px; margin:8px 0; font-weight:500; border-radius:14px; border:1px solid var(--edge) }
+.option:has(input),.dryer label { cursor:pointer }
+.option:has(:checked) { border-color:var(--blue); background:var(--pale) }
+.option:has(:checked) b,#fee { color:var(--blue) }
+input { margin:0; accent-color:var(--action); width:20px; height:20px; flex:none }
+.quantity { margin-top:16px }
 .counter { flex:none; font-size:16px }
-.counter button { width:44px; height:44px; border-radius:50%; background:var(--pale); color:var(--blue); display:grid; place-items:center }
-.counter output { width:32px; text-align:center; font-variant-numeric:tabular-nums }
+.counter button,.remove.round { width:44px; height:44px; border-radius:50%; background:var(--pale); color:var(--blue); display:grid; place-items:center }
+.remove.round { background:transparent; color:var(--muted) }
+.counter output { width:38px; text-align:center; font-weight:600; font-variant-numeric:tabular-nums }
+.line { padding:14px 0 8px }
+.line .row+.row { margin-top:10px }
+.dryer { padding:12px 16px 16px; background:var(--pale); border-radius:16px; margin-top:12px }
+.dryer label { display:flex; align-items:center; gap:8px; font-weight:600; min-height:44px }
+.dryer small { margin-top:4px }
 .total { border-top:1px solid var(--edge) }
-.total .row { align-items:flex-start; margin-bottom:12px }
 .total strong { font-size:20px; font-variant-numeric:tabular-nums }
-.total .link { flex:none; align-items:flex-start; padding-top:4px }
-.total small { margin-top:2px; min-height:2.96em }
+.total .link { margin:8px auto 0; justify-content:center }
+.total .btn:not([hidden])+.btn { margin-top:10px }
+.total .link .icon { background:#0785ef; border-radius:50%; width:24px; height:24px }
 small { display:block; color:var(--muted); font-size:14px; font-weight:400 }
-.total small { margin:0 0 12px }
+.total small { margin:2px 0 14px }
+#photo label { display:block; font-weight:600 }
+#photo label span { font-size:14px; color:var(--muted); font-weight:400 }
+.address-field { position:relative; margin:8px 0 }
+#address { font:inherit; color:inherit; background:var(--surface); border:1px solid var(--edge); width:100%; height:50px; padding:0 44px 0 12px; border-radius:14px }
+#clear { position:absolute; top:3px; right:2px; background:none; color:var(--muted) }
+#suggestions { position:relative; border:1px solid var(--edge); border-radius:14px; margin-top:6px; max-height:min(200px,32dvh); overflow:auto; overscroll-behavior:contain }
+#suggestions div { display:flex; align-items:center; padding:10px 12px; min-height:46px; cursor:pointer }
+#suggestions [aria-selected=true],#suggestions div:hover { background:var(--pale) }
+#hint { color:var(--blue) }
+.credit { margin:4px 0 16px; font-size:12px }
+.credit a { text-decoration:underline }
+#photo.keyboard { top:var(--viewport-top); bottom:auto; margin-block:0; border-radius:16px }
+#photo.keyboard .sheet { max-height:var(--viewport-height); padding-bottom:0 }
+#photo.keyboard .bar { padding-block:4px }
+#photo.keyboard .scroll { padding-top:12px }
+#photo.keyboard .scroll > p:first-child { display:none }
+#photo.keyboard #suggestions { max-height:clamp(48px,var(--viewport-height) - 160px,230px) }
+#photo.keyboard .scroll > label[for=address] { font-size:14px }
+#photo #revise { margin:0 auto 8px }
+@media(max-width:460px) {
+  .choice { gap:8px; font-size:16px }
+  .choice .thumb { width:54px; height:44px }
+  .choice b,.line b,.option b,#fee { font-size:14px }
+  #prices .row { flex-wrap:wrap; gap:4px }
+  .dryer { padding:8px 12px 14px }
+  .option { padding-inline:10px }
+}
+@media(max-width:365px) {
+  .choice .icon { display:none }
+  .quantity,.dryer label { font-size:14px }
+}
+@media(min-height:541px) and (max-height:680px) {
+  #services .thumb { width:100px; height:56px; margin:2px auto 8px; padding:4px }
+  #services .option { min-height:46px; padding-block:8px; margin:6px 0 }
+  .quantity { margin-top:8px }
+  .choice { min-height:62px; padding-block:7px }
+}
+@media(max-height:540px) {
+  #services .thumb { display:none }
+  #calculator .total { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px }
+  #calculator .total :is(small,.btn,.link) { margin:0 }
+  #calculator .total .btn { flex:1; font-size:14px; padding-inline:8px }
+  #calculator .total:has(#add:not([hidden])) small { display:none }
+  #calculator .total:has(#summary:not([hidden])) small { order:1; width:100% }
+}
 textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(--edge); border-radius:14px; padding:12px; background:#f6f9fd; resize:vertical; margin:6px 0 10px }
 #copied { min-height:30px; padding-top:4px; text-align:center }
 .note,#local { padding:14px; background:var(--pale); border-radius:14px }
 @media(hover:hover) {
-  .choice:hover,.choice:hover b,nav a:hover,summary:hover { color:var(--blue) }
+  .choice:hover,.choice:hover b,nav a:hover,nav button:hover,summary:hover { color:var(--blue) }
   .primary:hover { background:#074bc9 }
   .outline:hover,.call:hover,.card:hover .round,.round:hover,.counter button:enabled:hover { background:var(--blue); color:white }
   .link:enabled:hover { text-decoration:underline }
-  .sizes label:hover span { border-color:var(--blue) }
+  .option:has(input):hover { border-color:var(--blue) }
 }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
-  button,a,.round,.card img,summary .icon,.sizes span { transition:background-color .2s,color .2s,transform .2s,border-color .2s }
+  button,a,.round,.card img,summary .icon,nav button .icon,.option { transition:background-color .2s,color .2s,transform .2s,border-color .2s }
   .to-top { transition:opacity .2s,visibility .2s,transform .2s,background-color .2s,color .2s }
   @media(hover:hover) { .card:hover img { transform:translateY(-4px) } }
   @media(max-width:980px) {
@@ -218,8 +276,7 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
     details::details-content { overflow:clip; height:0; opacity:0; transition:height .28s ease,opacity .22s,content-visibility .28s allow-discrete }
     details[open]::details-content { height:auto; opacity:1 }
   }
-  dialog[open],.width:not([hidden]) { animation:appear .24s ease-out }
-  .full .width { animation:none }
+  dialog[open],.dropdown:not([hidden]) { animation:appear .24s ease-out }
   dialog[open]::backdrop { animation:fade .22s ease-out }
   @keyframes appear { from { opacity:0; transform:translateY(12px) } }
   @keyframes fade { from { opacity:0 } }
@@ -344,7 +401,6 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
   }
   .bar,.total { padding:12px 18px }
   .bar h2 { font-size:22px }
-  #calculator .sheet { height:min(730px,94vh); height:min(730px,94dvh) }
   .scroll { padding:18px }
   .total strong { font-size:18px }
 }
@@ -361,10 +417,9 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
   h2 { font-size:26px }
   .card { padding-inline:9px; font-size:13px }
   .link { font-size:13px }
+  footer .link { font-size:15px }
   .choice { font-size:15px; gap:6px }
-  .choice b,.sizes span { font-size:13px }
-  .item { gap:6px; font-size:15px }
-  .sizes div { gap:6px }
+  .choice b { font-size:13px }
   .bar { gap:8px }
   .bar h2 { font-size:20px }
   .total strong { font-size:17px }
@@ -383,7 +438,6 @@ textarea { width:100%; max-height:40vh; max-height:40dvh; border:1px solid var(-
   .bar,.total { padding-block:5px }
   .total small { min-height:0; margin:0; font-size:12px }
   .total .btn { min-height:44px }
-  .total .row { margin-bottom:4px }
 }
 @media(display-mode:standalone) { [data-install] { display:none } }
 @media(prefers-color-scheme:dark) {

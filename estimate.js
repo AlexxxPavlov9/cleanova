@@ -1,37 +1,40 @@
 'use strict';
 
-// One visit, one minimum. Each mattress can have its edges cleaned once.
-function estimate(items, quantities, minimum) {
-  const mattresses = items.reduce((sum, item) =>
-    item.width ? sum + (quantities.get(item.id) || 0) : sum, 0);
+function estimate(items, quantities, {minimum, dryingPrice, giftAt}, express = false) {
   const lines = [];
-  const counts = new Map();
-  const limits = new Map();
-  const subtotals = new Map();
-  let subtotal = 0;
-
+  let subtotal = 0, count = 0;
   for (const item of items) {
-    const limit = item.id === 'edges' ? Math.min(mattresses, 99) : 99;
-    const quantity = Math.max(0, Math.min(quantities.get(item.id) || 0, limit));
-    limits.set(item.id, limit);
-    counts.set(item.id, quantity);
-    if (!quantity) continue;
+    const value = quantities.get(item.id);
+    if (!Number.isInteger(value) || value <= 0) continue;
+    const quantity = Math.min(value, 99);
     const cost = item.price * quantity;
     lines.push({...item, quantity, cost});
-    subtotals.set(item.group, (subtotals.get(item.group) || 0) + cost);
     subtotal += cost;
+    count += quantity;
   }
-  return {lines, subtotals, counts, limits, subtotal, total: subtotal ? Math.max(minimum, subtotal) : 0};
+  const base = count ? Math.max(minimum, subtotal) : 0;
+  // Taper the surcharge near the gift threshold so adding an item never lowers the total.
+  const gift = subtotal >= giftAt;
+  const fee = count ? Math.min(dryingPrice, Math.max(0, giftAt - base)) : 0;
+  const drying = express ? fee : 0;
+  return {lines, count, subtotal, base, gift, fee, drying, total: base + drying};
 }
 
-function draft({lines, subtotal, total}) {
-  const text = ['Здравствуйте, Александр! Подскажите стоимость чистки и ближайшее свободное время.'];
-  for (const {name, label, quantity, cost} of lines) {
-    text.push(`${name} — ${label} × ${quantity} (${cost} BYN)`);
+function draft({lines, subtotal, base, gift, drying, total}, address = '') {
+  const text = ['Здравствуйте! Сколько стоит чистка и когда можно записаться?'];
+  for (const {label, group, quantity, cost} of lines) {
+    const side = group === 'mattress' ? ' (одна сторона)' : '';
+    text.push(`${label}${side} × ${quantity} — от ${cost} BYN`);
   }
-  if (total) {
-    const note = total > subtotal ? ' с учётом минимума' : '';
-    text.push(`По расчёту на сайте ≈ ${total} BYN${note}.`);
+  if (gift || drying) text.push('Экспресс-сушка — ' + (gift ? 'в подарок' : drying + ' BYN'));
+  if (total && (lines.length > 1 || drying || base > subtotal)) {
+    const note = base > subtotal ? ' с учётом минимума' : '';
+    text.push(`По расчёту на сайте — от ${total} BYN${note}.`);
   }
-  return [...text, 'Район: …', 'Размеры: …'].join('\n');
+  if (address.trim()) text.push('Место выезда: ' + address.trim());
+  return text.join('\n');
+}
+
+function telegramLink(chat, message) {
+  return chat + '?text=' + encodeURIComponent(message);
 }

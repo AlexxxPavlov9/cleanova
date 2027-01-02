@@ -4,32 +4,42 @@ const $ = selector => document.querySelector(selector);
 const menu = $('.menu');
 const calculator = $('#calculator');
 const photo = $('#photo');
-const minimum = Number(calculator.dataset.min);
-const groups = [...calculator.querySelectorAll('[data-group]')];
-const rows = [...calculator.querySelectorAll('.item')];
-const items = rows.map(row => {
-  const group = row.closest('[data-group]');
-  return {
-    id: row.dataset.id,
-    group: group.dataset.group,
-    name: group.querySelector('h3').textContent,
-    width: row.closest('[data-width]')?.dataset.width,
-    label: row.dataset.label,
-    price: Number(row.dataset.price)
-  };
-});
+const cart = createCart(calculator);
+const navigation = $('#navigation');
+const toggles = [...navigation.querySelectorAll('[aria-controls]')];
+
+function submenu(current) {
+  for (const button of toggles) {
+    const open = button === current;
+    button.setAttribute('aria-expanded', String(open));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  }
+}
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   $('header').classList.toggle('expanded', open);
+  if (!open) submenu();
 }
 
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false);
+  if (menu.contains(event.target)) return;
+  const button = event.target.closest('.nav-group > button');
+  if (button) {
+    submenu(button.getAttribute('aria-expanded') === 'true' ? null : button);
+    return;
+  }
+  if (event.target.closest('a[href="#drying"]')) $('#drying').open = true;
+  setMenu(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+  if (event.key !== 'Escape' || $('dialog[open]')) return;
+  const active = toggles.find(button => button.getAttribute('aria-expanded') === 'true');
+  if (active) {
+    submenu();
+    active.focus();
+  } else if (menu.getAttribute('aria-expanded') === 'true') {
     setMenu(false);
     menu.focus();
   }
@@ -60,97 +70,14 @@ document.querySelectorAll('dialog').forEach(dialog => {
   });
 });
 
-// The overview, individual service and full price list share the same counters.
-function showWidths() {
-  const width = $('.sizes input:checked')?.value;
-  const all = calculator.classList.contains('full');
-  for (const row of calculator.querySelectorAll('[data-width]')) {
-    row.hidden = !all && row.dataset.width !== width;
-  }
-  $('[data-id="edges"]').hidden = !all && !width;
-}
-
-function showGroup(id = '') {
-  const all = id === 'all';
-  const active = groups.find(group => group.dataset.group === id);
-  calculator.classList.toggle('full', all);
-  $('#choices').hidden = Boolean(id);
-  $('#services').hidden = !id;
-  $('#back').hidden = !id;
-  $('#more').hidden = !active;
-  for (const group of groups) group.hidden = !all && group !== active;
-  showWidths();
-  const title = $('#estimate-title');
-  title.textContent = all ? 'Весь прайс' : active?.querySelector('h3').textContent || 'Расчёт стоимости';
-  const scroll = calculator.querySelector('.scroll');
-  scroll.scrollTop = 0;
-  if (calculator.open) {
-    title.focus({preventScroll: true});
-    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      scroll.animate([{opacity: 0.4, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}],
-        {duration: 180, easing: 'ease-out'});
-    }
-  }
-}
-
-$('.sizes').addEventListener('change', showWidths);
-$('#back').addEventListener('click', () => showGroup());
-$('#more').addEventListener('click', () => showGroup());
-for (const choice of document.querySelectorAll('[data-show]')) {
-  choice.addEventListener('click', () => showGroup(choice.dataset.show));
-}
-
-let quote;
-const choices = [...document.querySelectorAll('[data-show]')].map(button => ({
-  button, startingPrice: button.querySelector('b').textContent
-}));
-
-function update(quantities = new Map()) {
-  quote = estimate(items, quantities, minimum);
-  const {lines, counts, limits, subtotal, total} = quote;
-  for (const row of rows) {
-    const id = row.dataset.id;
-    const count = counts.get(id) || 0;
-    row.querySelector('output').value = count;
-    row.querySelector('[data-delta="-1"]').disabled = !count;
-    row.querySelector('[data-delta="1"]').disabled = count >= limits.get(id);
-    row.classList.toggle('selected', count > 0);
-  }
-  for (const input of document.querySelectorAll('.sizes input')) {
-    const selected = lines.some(line => line.width === input.value);
-    input.parentElement.classList.toggle('selected', selected);
-  }
-  for (const {button, startingPrice} of choices) {
-    const group = button.dataset.show;
-    const cost = quote.subtotals.get(group);
-    button.querySelector('b').textContent = cost ? cost + ' BYN' : startingPrice;
-    button.querySelector('small').textContent = lines.filter(line => line.group === group)
-      .map(line => line.label + ' × ' + line.quantity).join(', ');
-  }
-  $('#sum').textContent = 'Итого ≈ ' + total + ' BYN';
-  $('#reset').disabled = !subtotal;
-  $('#breakdown').textContent = total > subtotal
-    ? `За чистку ${subtotal} BYN. Учтён минимум за выезд.`
-    : subtotal ? 'Точную цену согласуем по фото.' : `Минимум за выезд — ${minimum} BYN.`;
-}
-
-calculator.addEventListener('click', event => {
-  const control = event.target.closest('[data-delta]');
-  if (!control) return;
-  const id = control.closest('.item').dataset.id;
-  const quantities = new Map(quote.counts);
-  quantities.set(id, quantities.get(id) + Number(control.dataset.delta));
-  update(quantities);
-});
-$('#reset').addEventListener('click', () => {
-  update();
-});
-update();
-
 document.querySelectorAll('[data-calc]').forEach(button => {
   button.addEventListener('click', () => {
     if ($('#call').open) $('#call').close();
-    showGroup(button.dataset.calc);
+    if (navigation.contains(button)) {
+      const parent = button.closest('.nav-group').querySelector('[aria-controls]');
+      (menu.offsetWidth ? menu : parent).focus();
+    }
+    cart.open(button.dataset.calc);
     openSheet(calculator);
   });
 });
@@ -158,22 +85,60 @@ document.querySelectorAll('[data-call]').forEach(button => {
   button.addEventListener('click', () => openSheet($('#call')));
 });
 
+const address = $('#address');
+const message = $('#message');
+const send = $('#send');
+enableAddress(address, $('#suggestions'), $('#clear'), $('#hint'));
+
+// Keep the input and its list in the visible part of a phone above the keyboard.
+function fitKeyboard() {
+  const viewport = window.visualViewport;
+  if (!viewport || !photo.open) return;
+  const keyboard = viewport.scale === 1 && innerHeight - viewport.height > 110;
+  photo.classList.toggle('keyboard', keyboard);
+  if (!keyboard) return;
+  photo.style.setProperty('--viewport-top', viewport.offsetTop + 'px');
+  photo.style.setProperty('--viewport-height', viewport.height + 'px');
+  if (document.activeElement === address) photo.querySelector('.scroll').scrollTop = 0;
+}
+window.visualViewport?.addEventListener('resize', fitKeyboard);
+window.visualViewport?.addEventListener('scroll', fitKeyboard);
+photo.addEventListener('close', () => photo.classList.remove('keyboard'));
+
+function refreshDraft() {
+  message.value = draft(cart.current(), address.value.replace(/,\s*$/, ''));
+  sizeMessage();
+  $('#copied').textContent = '';
+}
+
+function sizeMessage() {
+  if (!photo.open) return;
+  message.style.height = 'auto';
+  message.style.height = (message.scrollHeight + 2) + 'px';
+}
+window.addEventListener('resize', sizeMessage);
+
+address.addEventListener('input', refreshDraft);
 document.querySelectorAll('[data-photo]').forEach(button => {
   button.addEventListener('click', () => {
-    $('#message').value = draft(quote);
-    $('#copied').textContent = '';
-    $('#revise').hidden = !calculator.open && !quote.total;
+    $('#revise').hidden = !calculator.open && !cart.current().total;
     openSheet(photo);
-    const message = $('#message');
-    message.style.height = 'auto';
-    message.style.height = (message.scrollHeight + 2) + 'px';
-    message.scrollTop = 0;
+    fitKeyboard();
+    refreshDraft();
   });
 });
+if (send) {
+  // Add the draft only on activation so browsers cannot prefetch an address.
+  const chat = send.href;
+  send.addEventListener('click', () => {
+    send.href = telegramLink(chat, message.value);
+    setTimeout(() => { send.href = chat; }, 0);
+  });
+}
 $('#revise').addEventListener('click', () => {
   photo.close();
   if (!calculator.open) {
-    showGroup();
+    cart.open();
     openSheet(calculator);
   }
 });
@@ -190,7 +155,7 @@ $('#copy').addEventListener('click', async () => {
 });
 
 let installEvent;
-if (location.protocol !== 'file:' && window.isSecureContext) {
+if (['http:', 'https:'].includes(location.protocol) && window.isSecureContext) {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Нет офлайн-копии', error));
   }
